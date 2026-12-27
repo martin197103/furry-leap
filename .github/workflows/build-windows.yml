@@ -1,0 +1,33 @@
+# Sestaví hru Furry Leap pro Windows (FurryLeap.exe) na počítači GitHubu.
+# Spouští se samo po každém nahrání změn do větve main, nebo ručně: Actions -> Windows build -> Run workflow.
+# Hotový soubor je dole na stránce běhu v části Artifacts (FurryLeap-Windows, stáhne se jako zip).
+name: Windows build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalace pygame-ce a PyInstalleru
+        run: pip install pygame-ce pyinstaller
+
+      - name: Sestavení FurryLeap.exe
+        run: >
+          pyinstaller --onefile --windowed --name FurryLeap --icon icon.ico
+          --add-data "images;images" --add-data "maps;maps" --add-data "sounds;sounds"
+          main.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FurryLeap-Windows
+          path: dist/FurryLeap.exe

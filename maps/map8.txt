@@ -1,0 +1,23 @@
+# Furry Leap – level 8: autumn orchard (a calmer level)
+# tileset: autumn
+# sky: autumn
+# layers: autumnhills orchard
+# weather: leaves
+# wind: on
+#
+# T apple tree (the cell where the trunk stands)   a apple (falls when you walk under it, then you can pick it up)
+# n pumpkin   v leaf pile   I box   L crumbling   o star   ! note   p checkpoint   * goal
+# Enemies: 1 grub  2 wasp  5 rabbit.  Wind gusts push the fox sideways.
+
+
+
+
+
+
+                                                  a a                          2                !
+        a a                  aa      o             a                 a      aa     a            I   a a          a      a
+                            a       oI   o o    v  T  5                a   a     a    o o     oII    a         a       a
+ n  s    T   o o o v         T   1  II          EBBBBBBF  p  o o o    T o o o  n  T v         III    T  1  n v  T o o o T 5 v s *
+BBBBBBBBBBBBBBBBBBBBF    EBBBBBBBBBBBBBBF   EBBBGAAAAAAHBBBBFLLLLLLEBBBBBBBBBBBBBBBBBF   EBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+AAAAAAAAAAAAAAAAAAAADo! oCAAAAAAAAAAAAAAD   CAAAAAAAAAAAAAAAD      CAAAAAAAAAAAAAAAAAD   CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAHBBBBGAAAAAAAAAAAAAAD   CAAAAAAAAAAAAAAAHBBBBBBGAAAAAAAAAAAAAAAAAD   CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

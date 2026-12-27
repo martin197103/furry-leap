@@ -1,0 +1,24 @@
+# Furry Leap – level 9: windy ridge (short but hard)
+# tileset: autumn
+# sky: storm
+# layers: autumnhills orchard
+# weather: leaves
+# wind: strong
+#
+# Hold DOWN on the ground to brace against the wind.
+# Strong gusts: against the wind you cannot jump far - wait for the calm (no WIND sign at the top).
+# T apple tree  a apple  L crumbling  = moving platform  I box  o star  ! note  p checkpoint  * goal
+# Enemies: 1 grub  2 wasp  3 frog  5 rabbit  6 eagle
+
+                                                                                                                      6
+
+
+                                                                        !
+                                                                                                        o!o
+                                      o o o                                     o  2
+                   a                                            a a    o        I     o   o       a                      a
+                     a  o o       I                    o o       a     EF      II               a          =            a
+   s    o o o     v T        5 I II    =     p  3     EBBF    1  T     CD     III     L LL L p   T 5   =      n       1  T  o os *
+BBBBBBBBBBBBBBF   EBBBFLLLLLEBBBBBBBF      EBBBBBBF   CAAD   EBBBBBBF  CD  EBBBBBBBBF      EBBBBBBBBF        EBBBBBBBBBBBBBBBBBBBBBB
+AAAAAAAAAAAAAAD   CAAAD     CAAAAAAAD      CAAAAAAD   CAAD   CAAAAAAD  CD  CAAAAAAAAD      CAAAAAAAAD        CAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAD   CAAAD     CAAAAAAAD      CAAAAAAD   CAAD   CAAAAAAD  CD  CAAAAAAAAD      CAAAAAAAAD        CAAAAAAAAAAAAAAAAAAAAAA

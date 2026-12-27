@@ -1,0 +1,20 @@
+# Furry Leap – level 10: spring meadow after the storm (a calm level)
+# sky: spring
+# layers: mountains forest
+#
+# _ puddle (slippery like ice)   S rainbow (walk on top, jump through from below)
+# ( rainbow going up to the right   ) rainbow going down to the right   ~ pond (do not fall in)
+# o star  ! note  p checkpoint  t trampoline  P cloud  * goal   Enemies: 1 grub  3 frog  5 rabbit
+
+
+                                  !                                                       o ! o
+                                 PPP                                                      PPPPP
+
+                                                            o o o o
+                                o o o                     (SSSSSSSS)
+                               (SSSSS)                   (          )
+                              (       )                 (            )         _o__o_
+  f s __ o o ob ___      3 _ (         ) g f__ 1  p o o(              )3 r    EBBBBBF  5   t      f b  ___  o o o1  __  g fs  *
+BBBBBBBBBBBBBBBBBBBF    EBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBF            EBBBBBBBBGAAAAAHBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+AAAAAAAAAAAAAAAAAAADo  oCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD~~~~~~~~~~~~CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAHBBBBGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD~~~~~~~~~~~~CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

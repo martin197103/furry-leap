@@ -1,0 +1,30 @@
+# Furry Leap – level 11: under the pond
+# tileset: riverbed
+# layers: mountains forest
+# horizon: 10
+# water_surface: 3
+#
+# Below the surface the fox swims: SPACE = swim stroke up, UP/DOWN arrows = swim up/down.
+# Air runs out under water (bubbles at the top). Breathe at the surface or catch bubbles from vents (e).
+# Near the surface SPACE jumps out onto the shore.
+# d seaweed  e vent  i fish  x crayfish  o star  ! note  p checkpoint  * goal
+
+
+  s                                                                                                                             r  o o * r
+BBBBBBBF                       EBBBBBBBBBBBBBBBBBBBBF                  EBBBBBBBBBBBBBBBBBBBBBBBBBBBBF                         EBBBBBBBBBBBBB
+AAAAAAAD                       CAAAAAAAAAAAAAAAAAAAAD                  CAAAAAAAAAAAAAAAAAAAAAAAAAAAAD                   o o   CAAAAAAAAAAAAA
+AAAAAAAD  o o o                CAAAAAAAAAAAAAAAAAAAAD          !       CAAAAAAAAAAAAAAAAAAAAAAAAAAAAD                 i       CAAAAAAAAAAAAA
+AAAAAAAD                       CAAAAAAAAAAAAAAAAAAAAD                  CAAAAAAAAAAAAAAAAAAAAAAAAAAAAD   o o o                 CAAAAAAAAAAAAA
+AAAAAAAD                       CAAAAAAAAAAAAAAAAAAAAD                  CAAAAAAAAAAAAAAAAAAAAAAAAAAAAD                         CAAAAAAAAAAAAA
+AAAAAAAD            i          CAAAAAAAAAAAAAAAAAAAAD                  CAAAAAAAAAAAAAAAAAAAAAAAAAAAAD     i                   CAAAAAAAAAAAAA
+AAAAAAAD      o                                           o o o        CAAAAAAAAAAAAAAAAAAAAAAAAAAAAD                         CAAAAAAAAAAAAA
+AAAAAAAD                         o   o   o   oi  o                     CAAAAAAAAAAAAAAAAAAAAAAAAAAAAD           o o           CAAAAAAAAAAAAA
+AAAAAAAD                                                      i                                                               CAAAAAAAAAAAAA
+AAAAAAAD         o o       i              e                              o  o  o  o io  o  o  i  o                 i          CAAAAAAAAAAAAA
+AAAAAAAD                       EBBBBBBBBBBBBBBBBBBBBF                           EF        EF                                  CAAAAAAAAAAAAA
+AAAAAAAD                       CAAAAAAAAAAAAAAAAAAAAD                        e  CD      e CD    e                             CAAAAAAAAAAAAA
+AAAAAAAD              o        CAAAAAAAAAAAAAAAAAAAAD                  EBBBBBBBBGHBBBBBBBBGHBBBBBBBBF                         CAAAAAAAAAAAAA
+AAAAAAAD  d  d    x   d   x    CAAAAAAAAAAAAAAAAAAAAD d  e          pd CAAAAAAAAAAAAAAAAAAAAAAAAAAAAD d   d  dx     x         CAAAAAAAAAAAAA
+AAAAAAAHBBBBBBBBBBBBBBBBBBBBBBBGAAAAAAAAAAAAAAAAAAAAHBBBBBBF x     EBBBGAAAAAAAAAAAAAAAAAAAAAAAAAAAAHBBBBBBBBBBBBBBBBBBBBBBBBBGAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD   !   CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHBBBBBBBGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

@@ -1,0 +1,26 @@
+# Furry Leap – level 3: forest and cave
+# layers: mountains forest
+#
+# Tiles:   A-H  grass/dirt   I box   J spikes   K breakable brick   L crumbling platform
+#          M    cave stone   N locked door (opened with a key)
+# Decor:   g grass  f flowers  b bush  s sign  m mushroom  c cave background
+# Items:   o star   ! note   k key   * goal   p checkpoint
+# Enemies: 1 grub   2 wasp   3 frog   X skull   V stalactite
+BF                                                                                                                                                                   EF                               EB
+AD                                                                                                o o   !     o o 2                                                  CD                               CA
+AD                                                                                                IIII  LLL  IIII                                                    CD                               CA
+AD                                                                                  o o o                                    o o o                                   CD                               CA
+AD                                                                 g  f   b  s        m     g  X        f            b    X      g       s  f      m                 CD                               CA
+AD                                                               EBBBBBBBBBBBBMcccMBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBMMMMMBBBBBBBBBBBBBBF             CD                               CA
+AD                                                            oo CAAAAAAAAAAAAMcccMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMcccMAAAAAAAAAAAAAAD             CD                               CA
+AD                                                            EBBGAAAAAAAAAAAAMcccMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMckcMAAAAAAAAAAAAAAD             CD                               CA
+AD                                                     2  o o CAAAAAAAAAAAAAAAMcccMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMKKKMMMMMMMMMMMMMMMM             CD                               CA
+AD                                                       EBBBBGAAAAAAAAAAAAAAAMcccccccccVcccccccVcccccccVccccccccVccccccccVccccccccccccccccccVcccccccccc             CD                               CA
+AD                    oo                             o o CAAAAAAAAAAAAAAAAAAAAMccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc             CD                               CA
+AD                   KKKK o o o                     EBBBBGAAAAAAAAAAAAAAAAAAAAMccccccccccccccccccccccccccccccccccccococccccccccccccccccccccccccccccccccc             CD                               CA
+AD                        IIIII                 o o CAAAAAAAAAAAAAAAAAAAAAAAAAMccccccccccccccccccccccccccccccccccccIIIcccccccccccccccIIIcccccccccccccccc             NN     o o o o o                 CA
+AD           o o o                  o  o       EBBBBGAAAAAAAAAAAAAAAAAAAAAAAAAMcccccccccccccococcccccccccccccccccccccccccccccccccccccccccccccccccccccccc             NN           o  o                CA
+AD   g f s  b   g 1m    f      b g        3f g CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMcccccocococccccccccccococococ1cccccccccccpccccc3cccccccccccocococcccccccc g  ofo 3  g NN f g  b   m   f  g   b  f  * g CA
+AHBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBFLLLLEBBBBBBGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMBBBBBBBBBBBBBBBBBBBBBBBBBFLLLLEBBBBBBBBBBBBBBBGA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD    CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD    CAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJJJJCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJJJJCAAAAAAAAAAAAAAAAA

@@ -1,0 +1,23 @@
+# Furry Leap – level 7: night swamp
+# tileset: swamp
+# sky: night
+# layers: nightforest swamptrees
+# dark: 225
+#
+# ~ swamp water (falling in = lose a life)   l lily pad (sinks when you stand on it)   - floating log
+# y firefly (more light for a while)   q mosquito swarm   h owl (sits, swoops low)   3 frog   r reeds
+# o star   ! note   p checkpoint   * goal   Q branch
+
+
+
+
+                                                                                h
+                               h                                               QQQ                                                    h
+                              QQ                                                                           !                         QQQ
+                            q           y                                   q              q    !         QQQ
+                                    o   o   o                   o o o                   o    y
+ r  s  r y o m   o o o r o y    r                p  3 r y  o o         r o o o3    y                 r p     o y   o o o o o  r o o3     y o os  * r r
+BBBBBBBBBBBBBBF        EBBBBBBBBF              EBBBBBBBBF              EBBBBBBBBBBBBF                EBBBBBBBBBBF            EBBBBBBBBBBBBBBBBBBBBBBBB
+AAAAAAAAAAAAAAD~~l~l~l~CAAAAAAAAD~~~~-~~~~-~~~~CAAAAAAAAD~~l~l~~~~-~~~~CAAAAAAAAAAAAD~~~~-~~~~~~-~~~~CAAAAAAAAAAD~~l~l~l~l~l~CAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAD~~~~~~~~CAAAAAAAAD~~~~~~~~~~~~~~CAAAAAAAAD~~~~~~~~~~~~~~CAAAAAAAAAAAAD~~~~~~~~~~~~~~~~CAAAAAAAAAAD~~~~~~~~~~~~CAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAD~~~~~~~~CAAAAAAAAD~~~~~~~~~~~~~~CAAAAAAAAD~~~~~~~~~~~~~~CAAAAAAAAAAAAD~~~~~~~~~~~~~~~~CAAAAAAAAAAD~~~~~~~~~~~~CAAAAAAAAAAAAAAAAAAAAAAAA

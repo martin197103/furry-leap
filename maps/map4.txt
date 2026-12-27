@@ -1,0 +1,27 @@
+# Furry Leap – level 4: snowy mountains
+# tileset: winter
+# layers: snowmountains snowforest
+# weather: snow
+#
+# Tiles:   A-H  snow/dirt (tileset winter)   I box   J spikes   K breakable brick
+#          L crumbling platform   M stone   N locked door   O ice (slippery)
+# Items:   o star   ! note   k key   * goal   p checkpoint
+# Enemies: 1 grub  2 wasp  3 frog  4 snowball  5 snow rabbit  6 eagle  X skull  V stalactite  Y icicle
+BF                                                                                                  o o6o o                                                                                           EB
+AD                                                                                                                                                                                                    CA
+AD                                                                                                                                                                                                    CA
+AD                                                                              6             p  o o o  5   o o o    5  o o                                                                           CA
+AD                                                                                       o EBBBBBBBBBBBBBBBBOOOOOOBBBBBBBBBBBF                                                                        CA
+AD                          6                                                       o o  LLCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD o o                                                                    CA
+AD                                                                                 OOOOO   CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHBBBBF                                                            6      CA
+AD                                                                                         CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD o o                                                               CA
+AD                                                                             o o         CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHBBBBF                   o   o   o   o                              CA
+AD                                                                            EBBBBBBBBBBBBGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD o o4           MMMMMMMMMMMMMMMMMMMMM                         CA
+AD                      o!o                              o o              o o CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHBBBBF           MMMMMMMMMMMMMMMMMMMMM              oo         CA
+AD                      KKK                             o   o            EBBBBGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD o o  IIII    Y    Y    Y    Y          o     KK         CA
+AD          o  o                                                     o o CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHBBBBF                                 o   o              CA
+AD          EBBF                                                    EBBBBGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD                                                    CA
+AD    s o o CAAD   o 5 o          4       o o o4o 5 o         o o   CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD        o o o o o o o o o   4          5      s  *  CA
+AHBBBBBBBBBBGAAHBBBBBBBBBBBBBBBBBBBBBBBBOOOOOOOOOOOOOOOOOO   OOOOOOBGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBF   EBBBBBBBBBBBBBBGA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD   CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD   CAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJJJCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJJJCAAAAAAAAAAAAAAAA

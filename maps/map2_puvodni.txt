@@ -1,0 +1,29 @@
+# Map file for tile-based game 
+# (Lines that start with '#' are comments)
+# The tiles are:
+#   (Space) Empty tile
+#   A..Z    Tiles A through Z
+#   o       Star
+#   !       Music Note
+#   *       Goal
+#   1       Bad Guy 1 (grub)
+#   2       Bad Guy 2 (fly)
+#   3       Bad Guy 3 (frog)
+BF                                                                            o o o o                                                                                             EB
+AD                                                    2                       IIIIIII                                                                                             CA
+AD                                      o o o o o            o o o                                                                o o!o o                                         CA
+AD                                      IIIIIIIII           IIIIIII    o o o                                                2     IIIIIII                                         CA
+AD                                                                    IIIIII                                                                                                      CA
+AD          o o o                o o o o o o o o o o o o o o3o o o o o o o o o                                           o o o                                                    CA
+AD         IIIIIII              IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII                                          IIIIII                                        2          CA
+AD                      o o o                I                   EBBBBBBBBBBBBBF     o o o o                                                IIII                                  CA
+AD                     IIIIIII               I                   CAAAAAAAAAAAAAD    o o o o o                      oo                                                             CA
+AD                                           I             o o   CAAAAAAAAAAAAAHF    o o o o                      EBBF                          o3o o1o 1 o                       CA
+AD                    2   !        2                      IIIII  CAAAAAAAAAAAAAAD   o o o o o              o  o   CAAD                          EBBBBBBBBBF                       CA
+AD                      IIIII           1    1  1                CAAAAAAAAAAAAAAHF   IIIIIII               EBBF   CAAD                          CAAAAAAAAAD          o    o       CA
+AD         III                       IIIIIIIIIIIII       2       CAAAAAAAAAAAAAAAD  o o o o o       o  o   CAAD   CAAD                          CAAAAAAAAAD o o o o oEBBBBF       CA
+AD                            1                                  CAAAAAAAAAAAAAAAHF  o o o o        EBBF   CAAD   CAAD                          CAAAAAAAAAD          CAAAAD       CA
+AD      1       EBBBBBBBBBBBBBBBF     o o o o o o       3      o CAAAAAAAAAAAAAAAAD o o o o o       CAAD 1 CAAD   CAAD      3           3       CAAAAAAAAAD  1   1   CAAAAD   *   CA
+AHBBBBBBBBBBBBBBGAAAAAAAAAAAAAAAHF   EBBBBBBBBBBBBBBBBBBBBBBBBBBBGAAAAAAAAAAAAAAAAHBBBF   EBBBBBBBBBGAAHBBBGAAHBBBGAAHBBBBBBBBF   EBBBBBBBBBBBBBGAAAAAAAAAHBBBBBBBBBBGAAAAHBBBBBBBGA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD   CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD   CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD   CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJJJCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJJJCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJJJCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

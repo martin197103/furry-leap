@@ -1,0 +1,66 @@
+# Furry Leap – level 6, part 2: inside the water tower
+# tileset: tower
+# backdrop: brick
+# water: 0.05
+#
+# /  stairs up to the right   \  stairs up to the left   (UP arrow at a junction = take the stairs up)
+# R  concrete landing   L crumbling step   @ start   u window   z pipe
+# 7  bat (hangs, swoops down)   8  spider on a thread   1 grub
+# o star   ! note   p checkpoint   * goal
+# The water rises from the bottom - keep climbing!
+BBBBBBBBBBBBBBBBB
+D               C
+Duuu uuu uuu uuuC
+D       o o o * C
+D    /RRRRRRRRRRC
+D   /  7        C
+D  /            C
+DRR\            C
+D   \           C
+D               C
+D     \         C
+D      \        C
+D       \       C
+Duu     7\    uuC
+D         \   p C
+D         /RRRRRC
+D       o/    z C
+D       /     z C
+D     o/      z C
+D     /       z C
+D   o/          C
+Duu /8        uuC
+D  /            C
+DRR\o           C
+D   \           C
+D    \o         C
+D     \         C
+D      \o       C
+D       \       C
+Duu     8\o   uuC
+D         \  1  C
+D         /RRRRRC
+D      o /      C
+D     o /       C
+D               C
+D     /         C
+D    /          C
+Duu /         uuC
+Dp /            C
+DRR\            C
+D   \o          C
+D    \          C
+D     \o        C
+D      \        C
+D      7\o      C
+Duu      \    uuC
+D         \   ! C
+D         /RRRRRC
+D       o/      C
+D       /       C
+D     o/        C
+D     /         C
+Duu o/      z uuC
+D   /       z   C
+D@ /  o o o z   C
+HBBBBBBBBBBBBBBBG

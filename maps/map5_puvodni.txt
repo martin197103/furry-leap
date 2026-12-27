@@ -1,0 +1,28 @@
+# Furry Leap – level 5: treetops and sky
+# tileset: treetop
+# layers: clouds canopy
+# horizon: 17
+#
+# Tiles:   A-H  leaves (tileset treetop)   P cloud   Q branch (both: solid from above, Down+Space drops through)
+# Moving:  = platform left-right   : platform up-down   t trampoline
+# Items:   o star   ! note   * goal   p checkpoint
+# Enemies: 1 grub  2 wasp  3 frog  6 eagle
+# Falling off the bottom of the map costs a life.
+
+                                                                                        !                                                             6
+                                                                                      o  o      2
+                                                                o        o o          PPPP                                                                                    o!o o
+                                                                  o o    PPPP   o o          o o                              2      2                                        PPPPP
+                                                               PPPPPP           PPPP         PPPP
+                                     !                          o                                                 o o o  o  o   o  o   o o                       o o o
+                    o o             PPP                                             oo                           EBBBBF  QQQQ   QQQQ   QQQ                o o o
+                         2                   o o o o                                PP                    6      CAAAAD
+                                                                                                               : CAAAAD                                           =
+                       o  o      o o o 3                  p o o t                                                CAAAAD  o o o o o o o o o o  o o 3        =               o o ot     1  o o o3  s  *
+     s o o o1    o  o  QQQQ    EBBBBBBBBBBF    =        EBBBBBBBBBF                                              CAAAAD QQQQQQQQQQQQQQQQQQQQEBBBBBBBBBF                  EBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBF  QQQQ       QQ CAAAAAAAAAAD             CAAAAAAAAAD                                   o o1o p    CAAAAD                     CAAAAAAAAAD                  CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAD                CAAAAAAAAAAD             CAAAAAAAAAD                                 EBBBBBBBBBF  CAAAAD                     CAAAAAAAAAD                  CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAD                CAAAAAAAAAAD             CAAAAAAAAAD                                 CAAAAAAAAAD  CAAAAD                     CAAAAAAAAAD                  CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAD                CAAAAAAAAAAD             CAAAAAAAAAD                                 CAAAAAAAAAD  CAAAAD                     CAAAAAAAAAD                  CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAD                CAAAAAAAAAAD             CAAAAAAAAAD                                 CAAAAAAAAAD  CAAAAD                     CAAAAAAAAAD                  CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAD                CAAAAAAAAAAD             CAAAAAAAAAD                                 CAAAAAAAAAD  CAAAAD                     CAAAAAAAAAD                  CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

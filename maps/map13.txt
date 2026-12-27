@@ -1,0 +1,65 @@
+# Furry Leap – level 13 (finale): the water tower dome at sunset
+# sky: sunset
+# layers: mountains forest
+# tileset: towerout
+# wind: on
+# bigtower: tower_big
+#
+# Climb the water tower from the outside all the way up to the dome.
+# R = stone cornices and window sills, Q = scaffold planks, L = crumbling planks, : = window cleaners' lift
+
+
+
+                   *
+              !    RR
+                      o
+                 QQ  QQ
+               o
+               QQ      QQ
+                    p
+           RRRRRRRRRRRRRRRRRR
+                              o
+                             QQ
+
+                                 6
+                     o o     LLL
+                    QQQQ
+            !
+                o o        2
+               QQQQ
+
+               p
+            RRRRRRRRRRRRRRRR
+
+                              o
+                             QQ
+
+                          o
+                         QQQ
+                      o
+                     RR
+                !
+                   p
+              RRRRRRRRRRRR
+                 o
+                          :
+
+                      o
+                     RR
+                             2
+                  o
+                 RR
+
+              p           !
+           RRRRRRRRRRRRRRRRRR
+   o o
+       QQ
+  QQQ
+
+       o
+      QQQ
+
+  @ s      W
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

@@ -1,0 +1,22 @@
+# Furry Leap – level 6, part 1: the water tower
+# layers: mountains forest
+# next: map6b
+#
+# W  water tower (bottom-left corner). Walk to its gate: it opens and you go inside (maps/map6b.txt).
+# Tiles: A-H ground  J spikes  K bricks  L crumbling  P cloud
+# Items: o star  ! note  p checkpoint   = moving platform  t trampoline
+# Enemies: 1 grub  2 wasp  3 frog  5 rabbit
+
+
+
+                                                                                      o! o
+                                                                                      PPPP
+                                         o! o                                               2
+               o o                       KKKK              o o o o
+               KKK                o  o        2
+                                  LLLL            o 1 o                                          o o o
+                        o o5o                     EBBF  p    =                        o t        L L L
+  f   s  g fogo o 1    EBBBBF b         g 3  o o  CAAHBBBF             f g     5  b  EBBBF  o o o      f g1f s  W      b f g b
+BBBBBBBBBBBBBBBBBBBBBBBGAAAAHBBBBF    EBBBBBBBBBBBGAAAAAAD            EBBBBBBBBBBBBBBGAAAHBBBBBBF     EBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD    CAAAAAAAAAAAAAAAAAAD            CAAAAAAAAAAAAAAAAAAAAAAAAAD     CAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJJJJCAAAAAAAAAAAAAAAAAAD            CAAAAAAAAAAAAAAAAAAAAAAAAAD     CAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

@@ -1,0 +1,26 @@
+# Furry Leap – level 9: winter night
+# tileset: winter
+# sky: night
+# layers: snowmountains snowforest
+# weather: snow
+# dark: 180
+#
+# { snow slope up to the right   } snow slope down to the right: the fox slides downhill and speeds up,
+#   DOWN brakes; a fast run off a ramp jumps much further (the two big gaps need it).
+# Y icicle under an ice ledge (falls when you ride under it)   j street lamp (lights up the dark)   O ice   4 snowball   5 rabbit   h owl   o star  ! note  p checkpoint  * goal
+
+
+                                                                                                   !
+
+               OO                                                                              o pj  o  O
+  s j   o o    YY                                            OO                               o{BBBBB}o Y
+BBBBBBBBBBBBB}                                   o  p  j 5 o YY                              o{AAAAAAA}o  O
+AAAAAAAAAAAAAA}                                 o{BBBBBBBBB}o                               o{AAAAAAAAA}o Y                    h
+AAAAAAAAAAAAAAA}              !                o{AAAAAAAAAAA}o                             o{AAAAAAAAAAA}o                    QQ
+AAAAAAAAAAAAAAAA}         o o   o             o{AAAAAAAAAAAAA}o                           o{AAAAAAAAAAAAA}o   o
+AAAAAAAAAAAAAAAAA}       o{                  o{AAAAAAAAAAAAAAA}o     o   o o             o{AAAAAAAAAAAAAAA}o o{
+AAAAAAAAAAAAAAAAAA}  j   {D           j   4  {AAAAAAAAAAAAAAAAA}  j  {} {} {}     4 j 4  {AAAAAAAAAAAAAAAAA} {D            j      5  o o o  j  4 s * j
+AAAAAAAAAAAAAAAAAAABBBBBBAD        EBBBBBBBBBAAAAAAAAAAAAAAAAAAABBBBBAABAABAABBOOOOOOOOOBAAAAAAAAAAAAAAAAAAABAD        EBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+AAAAAAAAAAAAAAAAAAAAAAAAAAD        CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD        CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAD        CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD        CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAD        CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD        CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
