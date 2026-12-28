@@ -1,7 +1,7 @@
-# Sestaví hru Furry Leap pro Windows (FurryLeap.exe) na počítači GitHubu.
-# Spouští se samo po každém nahrání změn do větve main, nebo ručně: Actions -> Windows build -> Run workflow.
-# Hotový soubor je dole na stránce běhu v části Artifacts (FurryLeap-Windows, stáhne se jako zip).
-name: Windows build
+# Sestaví hru Furry Leap pro Windows (FurryLeap.exe) a pro Linux/Ubuntu (FurryLeap) na počítačích GitHubu.
+# Spouští se samo po každém nahrání změn do větve main, nebo ručně: Actions -> Build -> Run workflow.
+# Hotové soubory jsou dole na stránce běhu v části Artifacts (FurryLeap-Windows, FurryLeap-Linux).
+name: Build
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ on:
     branches: [main]
 
 jobs:
-  build:
+  windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,3 +31,31 @@ jobs:
         with:
           name: FurryLeap-Windows
           path: dist/FurryLeap.exe
+
+  linux:
+    # starší Ubuntu, aby hra běžela i na starších systémech (novější ji spustí taky)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalace pygame-ce a PyInstalleru
+        run: pip install pygame-ce pyinstaller
+
+      - name: Sestavení FurryLeap
+        run: >
+          pyinstaller --onefile --windowed --name FurryLeap
+          --add-data "images:images" --add-data "maps:maps" --add-data "sounds:sounds"
+          main.py
+
+      # zip v Artifacts neuchová právo spuštění, proto je program zabalený v tar.gz
+      - name: Zabalení do tar.gz
+        run: tar -czf FurryLeap-Linux.tar.gz -C dist FurryLeap
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FurryLeap-Linux
+          path: FurryLeap-Linux.tar.gz

@@ -3,7 +3,7 @@
 Spuštění:   python main.py [--fullscreen] [--level N] [--character rusty|rosie]
             --level N spustí hru rovnou od N-té úrovně (maps/mapN.txt), bez úvodní obrazovky
             --character zvolí postavu (rusty = liška, rosie = ovčačka; jde i fox / dog)
-Ovládání:   šipky vlevo/vpravo = běh, mezerník = skok, P = pauza, Ctrl+Q = konec
+Ovládání:   šipky vlevo/vpravo = běh, mezerník = skok, P nebo Esc = pauza, Esc v pauze = do menu, Esc v menu nebo Ctrl+Q = konec
 Cíl:        sbírej hvězdy, skákáním na nepřátele je zneškodni, dojdi k srdíčku.
             Hudební nota zapne/vypne bicí.
 """
@@ -189,6 +189,11 @@ class GameManager:
                 elif self.ending:
                     if event.key == pygame.K_RETURN and self.ending_time > 1500:
                         self.finish_game()
+                elif self.title and event.key == pygame.K_ESCAPE:
+                    self.running = False                      # Esc v úvodu = konec hry
+                elif event.key == pygame.K_ESCAPE and self.paused:
+                    self.paused = False                       # Esc v pauze = zpět do úvodu
+                    self.back_to_title()
                 elif self.title and event.key == pygame.K_h:
                     self.scores_view, self.highlight = True, None
                 elif self.title and event.key in (pygame.K_LEFT, pygame.K_RIGHT):
@@ -206,7 +211,7 @@ class GameManager:
                 elif (event.key in (pygame.K_RETURN, pygame.K_SPACE) and self.summary
                         and self.summary_time >= SUMMARY_MIN_MS):
                     self.next_level()
-                elif event.key == pygame.K_p and not (self.level_done or self.game_over or self.title
+                elif event.key in (pygame.K_p, pygame.K_ESCAPE) and not (self.level_done or self.game_over or self.title
                                                        or self.summary or self.ready):
                     self.toggle_pause()
                 elif event.key == pygame.K_SPACE and not self.paused and not self.title:
@@ -453,7 +458,7 @@ class GameManager:
             self.draw_text("Press Enter to start", 4, (sw // 2, 285), (255, 252, 240), anchor="midtop")
         self.draw_text("Left/Right: character    H: high scores    F: fullscreen " + ("ON" if self.fullscreen else "OFF"),
                        2, (sw // 2, 335), (255, 236, 200), anchor="midtop")
-        self.draw_text("Arrows: run   Down: crouch   Space: jump   P: pause   Ctrl+Q: quit",
+        self.draw_text("Arrows: run   Down: crouch   Space: jump   P: pause   Esc: quit",
                        2, (sw // 2, sh - 20), (255, 236, 200), anchor="midbottom")
 
     def draw_backdrop(self, elapsed):
@@ -675,6 +680,7 @@ class GameManager:
         self.screen.blit(shade, (0, 0))
         self.draw_text("PAUSED", 8, (sw // 2, sh // 2 - 30), anchor="center")
         self.draw_text("Press P to continue", 3, (sw // 2, sh // 2 + 40), anchor="center")
+        self.draw_text("Esc: back to menu", 3, (sw // 2, sh // 2 + 80), anchor="center")
 
     def check_input(self, elapsed):
         player = self.map.player
