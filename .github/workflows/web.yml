@@ -1,0 +1,56 @@
+# Webová verze hry Furry Leap: pygbag ji převede pro prohlížeč a GitHub Pages ji zveřejní na
+# https://martin197103.github.io/furry-leap/
+# Spouští se samo po každém nahrání změn do větve main, nebo ručně: Actions -> Web -> Run workflow.
+name: Web
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalace pygbag
+        run: pip install pygbag
+
+      # do webové verze jen to, co hra potřebuje (bez editoru, exe, MIDI...)
+      - name: Příprava složky furry-leap
+        run: |
+          mkdir furry-leap
+          cp main.py audio.py pixelfont.py sprites.py tilemap.py furry-leap/
+          cp -r images maps sounds furry-leap/
+          rm -f furry-leap/sounds/*.midi
+
+      - name: Sestavení webové verze (pygbag)
+        run: python -m pygbag --build furry-leap
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: furry-leap/build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

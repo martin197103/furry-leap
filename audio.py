@@ -3,6 +3,7 @@ import array
 import io
 import math
 import os
+import sys
 import wave
 
 import pygame
@@ -80,6 +81,8 @@ class Audio:
         if not self.music_ok:
             return
         name = "music.midi" if self.drums else "music_nodrums.midi"
+        if sys.platform == "emscripten":            # prohlížeč MIDI neumí: hudba převedená do OGG
+            name = name.replace(".midi", ".ogg")
         try:
             pygame.mixer.music.load("sounds/" + name)
             pygame.mixer.music.play(-1)             # -1 = dokola

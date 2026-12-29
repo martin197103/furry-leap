@@ -7,6 +7,7 @@ Ovládání:   šipky vlevo/vpravo = běh, mezerník = skok, P nebo Esc = pauza,
 Cíl:        sbírej hvězdy, skákáním na nepřátele je zneškodni, dojdi k srdíčku.
             Hudební nota zapne/vypne bicí.
 """
+import asyncio
 import json
 import math
 import random
@@ -31,10 +32,13 @@ GRAVITY = 0.002            # pixelů za ms na druhou
 JUMP_CUT_SPEED = -0.4      # po puštění mezerníku stoupá hráč nejvýš touto rychlostí (nižší skok)
 ACCELERATION = 0.002       # rozběh: o kolik px/ms se zrychlí za 1 ms (plná rychlost za 0,25 s)
 FRICTION = 0.001           # brzdění po puštění šipky (čím menší, tím déle klouže)
+WEB = sys.platform == "emscripten"   # hra běží v prohlížeči (pygbag)
+
 # Složka hry: obrázky, mapy a zvuky se hledají v ní, ať se hra spustí odkudkoli.
 # Zabalená hra (FurryLeap.exe z PyInstalleru) má soubory v dočasné složce sys._MEIPASS.
 FROZEN = getattr(sys, "frozen", False)
-GAME_DIR = getattr(sys, "_MEIPASS", None) if FROZEN else os.path.dirname(os.path.abspath(__file__))
+GAME_DIR = (getattr(sys, "_MEIPASS", None) if FROZEN
+            else os.path.dirname(os.path.abspath(globals().get("__file__", "main.py"))))
 os.chdir(GAME_DIR)
 if FROZEN:                  # zabalená hra: skóre do uživatelské složky (dočasná složka se po konci smaže)
     _score_dir = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "FurryLeap")
@@ -179,7 +183,7 @@ class GameManager:
             if event.type == pygame.QUIT:
                 self.running = False
             elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_q and event.mod & pygame.KMOD_CTRL:
+                if event.key == pygame.K_q and event.mod & pygame.KMOD_CTRL and not WEB:
                     self.running = False
                 elif self.entering_name:
                     self.name_key(event)
@@ -190,7 +194,8 @@ class GameManager:
                     if event.key == pygame.K_RETURN and self.ending_time > 1500:
                         self.finish_game()
                 elif self.title and event.key == pygame.K_ESCAPE:
-                    self.running = False                      # Esc v úvodu = konec hry
+                    if not WEB:                               # v prohlížeči se hra neukončuje
+                        self.running = False                  # Esc v úvodu = konec hry
                 elif event.key == pygame.K_ESCAPE and self.paused:
                     self.paused = False                       # Esc v pauze = zpět do úvodu
                     self.back_to_title()
@@ -201,7 +206,7 @@ class GameManager:
                     i = chars.index(self.character) + (1 if event.key == pygame.K_RIGHT else -1)
                     self.character = chars[i % len(chars)]
                     self.audio.play_prize()
-                elif self.title and event.key == pygame.K_f:
+                elif self.title and event.key == pygame.K_f and not WEB:
                     self.toggle_fullscreen()
                 elif event.key == pygame.K_RETURN and self.game_over:
                     self.finish_game()
@@ -456,9 +461,10 @@ class GameManager:
         # výzva bliká, ovládání dole
         if (t // 600) % 2 == 0:
             self.draw_text("Press Enter to start", 4, (sw // 2, 285), (255, 252, 240), anchor="midtop")
-        self.draw_text("Left/Right: character    H: high scores    F: fullscreen " + ("ON" if self.fullscreen else "OFF"),
+        self.draw_text("Left/Right: character    H: high scores" if WEB else
+                       "Left/Right: character    H: high scores    F: fullscreen " + ("ON" if self.fullscreen else "OFF"),
                        2, (sw // 2, 335), (255, 236, 200), anchor="midtop")
-        self.draw_text("Arrows: run   Down: crouch   Space: jump   P: pause   Esc: quit",
+        self.draw_text("Arrows: run   Down: crouch   Space: jump   P: pause" + ("" if WEB else "   Esc: quit"),
                        2, (sw // 2, sh - 20), (255, 236, 200), anchor="midbottom")
 
     def draw_backdrop(self, elapsed):
@@ -1698,52 +1704,57 @@ class GameManager:
             player.dx = player.dy = 0
             player.crouching = False
 
-    def run(self):
+    async def run(self):
+        """Hlavní smyčka. Je asynchronní (await), aby hra běžela i v prohlížeči (pygbag):
+        po každém snímku vrátí řízení prohlížeči. Na počítači to na chodu nic nemění."""
         clock = pygame.time.Clock()
         while self.running:
             elapsed = min(clock.tick(FPS), MAX_FRAME_MS)
-            self.handle_events()
-            self.update_buzz()
-            if self.title and not self.scores_view:
-                self.draw_title(elapsed)
-                pygame.display.flip()
-                continue
-            if self.ending or self.entering_name or self.scores_view:
-                if self.ending:
-                    self.draw_ending(elapsed)
-                elif self.entering_name:
-                    self.draw_name_entry(elapsed)
-                else:
-                    self.draw_scores(elapsed)
-                pygame.display.flip()
-                continue
-            if not self.paused:
-                self.update(elapsed)
-            self.renderer.draw(self.screen, self.map)
-            if self.entering or self.fade_in:            # zatmění při vstupu do vodárny
-                if self.entering:
-                    k = 1 - max(0, self.entering - GATE_MS / 2) / (GATE_MS / 2)   # první půlka: vrata, pak tma
-                else:
-                    k = self.fade_in / FADE_IN_MS
-                shade = pygame.Surface(self.screen.get_size(), pygame.SRCALPHA)
-                shade.fill((0, 0, 0, int(255 * max(0, min(1, k)))))
-                self.screen.blit(shade, (0, 0))
-            self.draw_hud()
-            if self.message_time > 0:
-                self.message_time -= elapsed
-                self.draw_text(self.message, 5, (self.screen.get_width() // 2, 150),
-                               (255, 214, 60), anchor="center")
-            if self.level_done:
-                self.draw_level_done()
-            if self.summary:
-                self.draw_summary()
-            if self.ready:
-                self.draw_ready()
-            if self.game_over:
-                self.draw_game_over()
-            if self.paused:
-                self.draw_pause()
+            self.frame(elapsed)
             pygame.display.flip()
+            await asyncio.sleep(0)
+
+    def frame(self, elapsed):
+        """Jeden snímek hry: vstup, pohyb a kreslení."""
+        self.handle_events()
+        self.update_buzz()
+        if self.title and not self.scores_view:
+            self.draw_title(elapsed)
+            return
+        if self.ending or self.entering_name or self.scores_view:
+            if self.ending:
+                self.draw_ending(elapsed)
+            elif self.entering_name:
+                self.draw_name_entry(elapsed)
+            else:
+                self.draw_scores(elapsed)
+            return
+        if not self.paused:
+            self.update(elapsed)
+        self.renderer.draw(self.screen, self.map)
+        if self.entering or self.fade_in:            # zatmění při vstupu do vodárny
+            if self.entering:
+                k = 1 - max(0, self.entering - GATE_MS / 2) / (GATE_MS / 2)   # první půlka: vrata, pak tma
+            else:
+                k = self.fade_in / FADE_IN_MS
+            shade = pygame.Surface(self.screen.get_size(), pygame.SRCALPHA)
+            shade.fill((0, 0, 0, int(255 * max(0, min(1, k)))))
+            self.screen.blit(shade, (0, 0))
+        self.draw_hud()
+        if self.message_time > 0:
+            self.message_time -= elapsed
+            self.draw_text(self.message, 5, (self.screen.get_width() // 2, 150),
+                           (255, 214, 60), anchor="center")
+        if self.level_done:
+            self.draw_level_done()
+        if self.summary:
+            self.draw_summary()
+        if self.ready:
+            self.draw_ready()
+        if self.game_over:
+            self.draw_game_over()
+        if self.paused:
+            self.draw_pause()
 
 
 def parse_level(argv):
@@ -1787,7 +1798,7 @@ def parse_character(argv):
     return None
 
 
-def main():
+async def main():
     pygame.init()
     level = parse_level(sys.argv)
     character = parse_character(sys.argv)
@@ -1801,9 +1812,9 @@ def main():
         if part:                   # rovnou do druhé části úrovně (např. vnitřek vodárny)
             game.map = game.resources._load_map(part)
             game.start_map()
-    game.run()
+    await game.run()
     pygame.quit()
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
