@@ -2,6 +2,9 @@
 
 Hrají liška Rusty a australská ovčačka Rosie (postava se volí na úvodní obrazovce šipkami).
 
+**[▶ Hrát v prohlížeči](https://martin197103.github.io/furry-leap/)** – po načtení klikněte do stránky.
+Verze pro Windows a Linux ke stažení: [Releases](https://github.com/martin197103/furry-leap/releases).
+
 Port hry z kapitoly 5 knihy *Developing Games in Java* (David Brackeen, 2003).
 Obrázky, mapy a zvuky pocházejí z originálu, kód je přepsaný do Pythonu.
 
