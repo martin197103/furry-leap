@@ -1799,6 +1799,9 @@ def parse_character(argv):
 
 
 async def main():
+    if WEB:
+        # v prohlížeči kreslení zdržuje zvuk: větší zásobník zvuku, ať hudba nechrčí
+        pygame.mixer.pre_init(44100, -16, 2, 4096)
     pygame.init()
     level = parse_level(sys.argv)
     character = parse_character(sys.argv)
