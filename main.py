@@ -1708,11 +1708,25 @@ class GameManager:
         """Hlavní smyčka. Je asynchronní (await), aby hra běžela i v prohlížeči (pygbag):
         po každém snímku vrátí řízení prohlížeči. Na počítači to na chodu nic nemění."""
         clock = pygame.time.Clock()
+        web_checks = 0
         while self.running:
             elapsed = min(clock.tick(FPS), MAX_FRAME_MS)
+            if WEB and web_checks < 10 and pygame.time.get_ticks() > 500 * (web_checks + 1):
+                web_checks += 1
+                self.check_web_window()
             self.frame(elapsed)
             pygame.display.flip()
             await asyncio.sleep(0)
+
+    def check_web_window(self):
+        """V prohlížeči se okno občas otevřelo zúžené (špatný poměr stran). Prvních pět sekund
+        kontroluje velikost okna, a když nesedí, otevře okno znovu. Velikosti vypisuje do #debug."""
+        w, h = pygame.display.get_window_size()
+        ratio = w / max(1, h)
+        print(f"web window {w}x{h} ratio {ratio:.2f} (expected {SCREEN_SIZE[0] / SCREEN_SIZE[1]:.2f})")
+        if abs(ratio - SCREEN_SIZE[0] / SCREEN_SIZE[1]) > 0.05:
+            self.screen = pygame.display.set_mode(SCREEN_SIZE, pygame.SCALED)
+            print("web window reopened:", pygame.display.get_window_size())
 
     def frame(self, elapsed):
         """Jeden snímek hry: vstup, pohyb a kreslení."""
@@ -1803,10 +1817,6 @@ async def main():
         # v prohlížeči kreslení zdržuje zvuk: větší zásobník zvuku, ať hudba nechrčí
         pygame.mixer.pre_init(44100, -16, 2, 4096)
     pygame.init()
-    if WEB:
-        # počkat, až si stránka rozvrhne plochu hry: jinak se okno občas otevřelo zúžené
-        for _ in range(30):
-            await asyncio.sleep(0.02)
     level = parse_level(sys.argv)
     character = parse_character(sys.argv)
     game = GameManager(fullscreen="--fullscreen" in sys.argv, start_level=level or 1)
