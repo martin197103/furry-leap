@@ -1711,7 +1711,7 @@ class GameManager:
         web_checks = 0
         while self.running:
             elapsed = min(clock.tick(FPS), MAX_FRAME_MS)
-            if WEB and web_checks < 10 and pygame.time.get_ticks() > 500 * (web_checks + 1):
+            if WEB and web_checks < 20 and pygame.time.get_ticks() > 500 * (web_checks + 1):
                 web_checks += 1
                 self.check_web_window()
             self.frame(elapsed)
@@ -1719,14 +1719,14 @@ class GameManager:
             await asyncio.sleep(0)
 
     def check_web_window(self):
-        """V prohlížeči se okno občas otevřelo zúžené (špatný poměr stran). Prvních pět sekund
-        kontroluje velikost okna, a když nesedí, otevře okno znovu. Velikosti vypisuje do #debug."""
-        w, h = pygame.display.get_window_size()
-        ratio = w / max(1, h)
-        print(f"web window {w}x{h} ratio {ratio:.2f} (expected {SCREEN_SIZE[0] / SCREEN_SIZE[1]:.2f})")
-        if abs(ratio - SCREEN_SIZE[0] / SCREEN_SIZE[1]) > 0.05:
-            self.screen = pygame.display.set_mode(SCREEN_SIZE, pygame.SCALED)
-            print("web window reopened:", pygame.display.get_window_size())
+        """V prohlížeči se plocha hry občas roztáhla na jiný poměr stran (stránka ji natáhla).
+        CSS object-fit: contain zachová poměr stran: zbytek místa zůstane jako okraj."""
+        try:
+            import platform                     # v pygbagu: přístup ke stránce (JavaScript)
+            canvas = platform.window.document.getElementById("canvas")
+            canvas.style.objectFit = "contain"
+        except Exception as e:
+            print("web canvas style:", e)
 
     def frame(self, elapsed):
         """Jeden snímek hry: vstup, pohyb a kreslení."""
