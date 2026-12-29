@@ -9,11 +9,16 @@ import pygame
 
 
 def _wav_rate(path):
-    """Vzorkovací frekvence z hlavičky WAV souboru (bez modulu wave, ten v prohlížeči chybí)."""
+    """Vzorkovací frekvence z hlavičky WAV nebo OGG souboru (bez modulu wave, ten v prohlížeči chybí)."""
     with open(path, "rb") as f:
         head = f.read(64)
-    i = head.find(b"fmt ")
-    return struct.unpack_from("<I", head, i + 12)[0] if i >= 0 else 22050
+    i = head.find(b"fmt ")                  # WAV
+    if i >= 0:
+        return struct.unpack_from("<I", head, i + 12)[0]
+    i = head.find(b"\x01vorbis")            # OGG (webová verze: pygbag mění .wav na .ogg)
+    if i >= 0:
+        return struct.unpack_from("<I", head, i + 12)[0]
+    return 22050
 
 
 def make_echo_sound(path, delay=2000, decay=0.7):
