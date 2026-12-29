@@ -119,6 +119,8 @@ class GameManager:
     def __init__(self, fullscreen=False, start_level=1):
         self.fullscreen = fullscreen
         flags = pygame.SCALED | (pygame.FULLSCREEN if fullscreen else 0)
+        if WEB:         # v prohlížeči zvětšuje plochu stránka sama; SCALED občas hru zúžil
+            flags = 0
         self.screen = pygame.display.set_mode(SCREEN_SIZE, flags)
         if not fullscreen:
             self.restore_window_size()
