@@ -119,8 +119,6 @@ class GameManager:
     def __init__(self, fullscreen=False, start_level=1):
         self.fullscreen = fullscreen
         flags = pygame.SCALED | (pygame.FULLSCREEN if fullscreen else 0)
-        if WEB:         # v prohlížeči zvětšuje plochu stránka sama; SCALED občas hru zúžil
-            flags = 0
         self.screen = pygame.display.set_mode(SCREEN_SIZE, flags)
         if not fullscreen:
             self.restore_window_size()
@@ -1805,6 +1803,10 @@ async def main():
         # v prohlížeči kreslení zdržuje zvuk: větší zásobník zvuku, ať hudba nechrčí
         pygame.mixer.pre_init(44100, -16, 2, 4096)
     pygame.init()
+    if WEB:
+        # počkat, až si stránka rozvrhne plochu hry: jinak se okno občas otevřelo zúžené
+        for _ in range(30):
+            await asyncio.sleep(0.02)
     level = parse_level(sys.argv)
     character = parse_character(sys.argv)
     game = GameManager(fullscreen="--fullscreen" in sys.argv, start_level=level or 1)
