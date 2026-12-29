@@ -1,39 +1,41 @@
 """Zvuky a hudba: SoundManager, EchoFilter a MidiPlayer z originálu v jednom souboru."""
 import array
-import io
 import math
 import os
+import struct
 import sys
-import wave
 
 import pygame
 
 
+def _wav_rate(path):
+    """Vzorkovací frekvence z hlavičky WAV souboru (bez modulu wave, ten v prohlížeči chybí)."""
+    with open(path, "rb") as f:
+        head = f.read(64)
+    i = head.find(b"fmt ")
+    return struct.unpack_from("<I", head, i + 12)[0] if i >= 0 else 22050
+
+
 def make_echo_sound(path, delay=2000, decay=0.7):
-    """Načte WAV (16 bit, mono) a přidá ozvěnu jako EchoFilter v originále.
+    """Načte zvuk a přidá ozvěnu jako EchoFilter v originále.
 
     Ozvěna: každý vzorek + decay * vzorek před `delay` vzorky (už s ozvěnou).
+    `delay` je ve vzorcích původního WAV souboru; přepočítá se na frekvenci mixéru.
     Zvuk se prodlouží, aby ozvěna doznila na 1 % původní hlasitosti.
     """
-    with wave.open(path) as w:
-        params = w.getparams()
-        samples = array.array("h", w.readframes(w.getnframes()))
-    extra = delay * math.ceil(math.log(0.01) / math.log(decay))
-    buf = [0] * delay
-    pos = 0
-    out = array.array("h")
-    for i in range(len(samples) + extra):
-        old = samples[i] if i < len(samples) else 0
-        new = max(-32768, min(32767, int(old + decay * buf[pos])))
-        out.append(new)
-        buf[pos] = new
-        pos = (pos + 1) % delay
-    mem = io.BytesIO()
-    with wave.open(mem, "wb") as w:
-        w.setparams(params._replace(nframes=len(out)))
-        w.writeframes(out.tobytes())
-    mem.seek(0)
-    return pygame.mixer.Sound(file=mem)
+    sound = pygame.mixer.Sound(path)
+    freq, size, channels = pygame.mixer.get_init()
+    if abs(size) != 16:                     # neobvyklý formát mixéru: zvuk bez ozvěny
+        return sound
+    samples = array.array("h", sound.get_raw())
+    d = max(1, int(delay * freq / _wav_rate(path))) * channels   # vzorky jsou prokládané po kanálech
+    extra = d * math.ceil(math.log(0.01) / math.log(decay))
+    out = array.array("h", samples)
+    out.extend(bytes(2 * extra))            # prodloužení nulami (2 bajty na vzorek)
+    for i in range(d, len(out)):
+        v = out[i] + decay * out[i - d]
+        out[i] = 32767 if v > 32767 else -32768 if v < -32768 else int(v)
+    return pygame.mixer.Sound(buffer=out.tobytes())
 
 
 def make_buzz_sound(seconds=1.0):
