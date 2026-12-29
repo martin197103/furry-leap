@@ -39,7 +39,8 @@ jobs:
           rm -f furry-leap/sounds/*.midi
 
       - name: Sestavení webové verze (pygbag)
-        run: python -m pygbag --build furry-leap
+        # zvuky WAV: pygame si je přečte sám (i ozvěnu z nich počítá), proto vypnout kontrolu formátu
+        run: python -m pygbag --build --disable-sound-format-error furry-leap
 
       - uses: actions/upload-pages-artifact@v3
         with:
