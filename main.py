@@ -233,7 +233,7 @@ class GameManager:
     def restore_window_size():
         """V okně původní velikost 1066 x 600 (režim SCALED by okno jinak sám zvětšil)."""
         window_cls = getattr(pygame, "Window", None)          # pygame-ce 2.5+
-        if window_cls is None:
+        if window_cls is None or WEB:                         # v prohlížeči okno neměníme (zčernalo by)
             return
         try:
             window = window_cls.from_display_module()
