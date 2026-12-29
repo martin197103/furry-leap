@@ -3,7 +3,7 @@ Použití: python3 midi2ogg.py sounds   (potřebuje: pip install mido soundfile 
 Jednoduchý syntezátor: vibrafon (melodie), basa, bicí (šum a klesající tón)."""
 import sys
 import mido, numpy as np, soundfile as sf
-SR = 22050
+SR = 44100
 def notes(path):
     m = mido.MidiFile(path); t = 0.0; on = {}; out = []
     for msg in m:                          # iterace přes MidiFile dává čas v sekundách
@@ -23,22 +23,26 @@ def render(path, dst):
     for ch, n, s, e, v in ns:
         a = v / 127
         i0 = int(s * SR)
-        if ch == 9:                                        # bicí
+        if ch == 9:                                        # bicí: měkké, laděné údery bez ostrého šumu
+            def soft_noise(k):                             # šum zbavený výšek (průměr sousedních vzorků)
+                x = rng.uniform(-1, 1, k + 16)
+                return np.convolve(x, np.ones(16) / 16, mode="valid")[:k] * 3
             if n in (35, 36):                              # velký buben
                 d = 0.25; t = np.arange(int(d * SR)) / SR
-                w = np.sin(2 * np.pi * (60 * t + 90 * (1 - np.exp(-t * 30)) / 30)) * np.exp(-t * 14) * 0.9
+                w = np.sin(2 * np.pi * (55 * t + 80 * (1 - np.exp(-t * 30)) / 30)) * np.exp(-t * 14) * 0.8
             elif n in (38, 40, 39):                        # malý buben / tlesk
-                d = 0.18; t = np.arange(int(d * SR)) / SR
-                w = (rng.uniform(-1, 1, t.size) * 0.6 + np.sin(2 * np.pi * 190 * t) * 0.3) * np.exp(-t * 22)
+                d = 0.14; t = np.arange(int(d * SR)) / SR
+                w = (soft_noise(t.size) * 0.25 + np.sin(2 * np.pi * 180 * t) * 0.35) * np.exp(-t * 28)
             elif n in (60, 61, 62, 63, 64, 65, 66):        # bonga, konga, timbales: krátký laděný úder
                 f0 = {60: 400, 61: 300, 62: 360, 63: 320, 64: 220, 65: 520, 66: 420}[n]
-                d = 0.07 if n == 62 else 0.16; t = np.arange(int(d * SR)) / SR
-                w = (np.sin(2 * np.pi * f0 * t * (1 + 0.25 * np.exp(-t * 40))) * 0.7
-                     + rng.uniform(-1, 1, t.size) * 0.12 * np.exp(-t * 60)) * np.exp(-t * (40 if n == 62 else 16))
+                d = 0.09 if n == 62 else 0.2; t = np.arange(int(d * SR)) / SR
+                ph = 2 * np.pi * f0 * (t + 0.15 * (1 - np.exp(-t * 40)) / 40)   # tón lehce klesne
+                w = np.sin(ph) * np.exp(-t * (35 if n == 62 else 14)) * 0.55
             else:                                          # činely, hi-hat
-                d = 0.08 if n in (42, 44) else 0.35; t = np.arange(int(d * SR)) / SR
-                w = np.diff(rng.uniform(-1, 1, t.size + 1)) * 0.25 * np.exp(-t * (45 if d < 0.1 else 9))
-            w *= a
+                d = 0.06; t = np.arange(int(d * SR)) / SR
+                w = soft_noise(t.size) * 0.08 * np.exp(-t * 50)
+            k = min(60, w.size); w[:k] *= np.linspace(0, 1, k)   # měkký náběh bez lupnutí
+            w *= a * 0.7
         else:
             d = max(e - s, 0.05) + (0.6 if ch == 0 else 0.1)
             t = np.arange(int(d * SR)) / SR; f = freq(n)
