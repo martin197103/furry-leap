@@ -55,7 +55,34 @@ Hlavička mapy (řádky začínající `#`) může nastavit vzhled úrovně:
 
 Znaky z úrovně 5: `P` mrak, `Q` větev, `=` plošina jezdící vodorovně, `:` svisle, `t` trampolína.
 
+## Úrovně 1–5
+
+**Úroveň 1: louka**: první úroveň z původní knižní hry, na rozkoukání.
+
+![Úroveň 1](screenshots/level01.png)
+
+**Úroveň 2: cihly a vosy**: delší cesta s bednami, notami a vosami.
+
+![Úroveň 2](screenshots/level02.png)
+
+**Úroveň 3: les a jeskyně**: les pod horami, cesta vede i jeskyní.
+
+![Úroveň 3](screenshots/level03.png)
+
+**Úroveň 4: zasněžené hory**: sníh, zajíci a koulející se sněhové koule.
+
+![Úroveň 4](screenshots/level04.png)
+
+**Úroveň 5: koruny stromů a nebe**: větve, mraky, jezdící plošiny a trampolíny.
+
+![Úroveň 5](screenshots/level05.png)
+
 ## Úroveň 6: vodárna
+
+![Úroveň 6, venku](screenshots/level06.png)
+
+![Úroveň 6, uvnitř vodárny](screenshots/level06b.png)
+
 Úroveň má dvě části. Venku (`maps/map6.txt`) se dojde k vodárně; u vrat se vrata otevřou a lišák vejde dovnitř.
 Uvnitř (`maps/map6b.txt`) se stoupá po klikatém schodišti k oknům pod kopulí a zespodu stoupá voda.
 Souhrn úrovně se ukáže až nahoře. Druhou část jde spustit i rovnou:
@@ -85,6 +112,9 @@ Tabulka se ukládá do souboru `highscores.json` vedle `main.py`; na úvodní ob
 Smazáním souboru se tabulka vynuluje.
 
 ## Úroveň 7: noční bažina
+
+![Úroveň 7](screenshots/level07.png)
+
 Je tma, vidět je jen kolem lišáka. Světluška (`y`) světlo na pár vteřin zvětší; svítí i praporky, noty a cíl.
 Mezi ostrůvky je bažinná voda (`~`) – kdo do ní spadne, utopí se. Leknín (`l`) se pod lišákem po chvíli
 potopí, kláda (`-`) pluje po vodě sem a tam. Komáři (`q`, hejno tří) krouží na místě, sova (`h`) sedí na
@@ -96,6 +126,9 @@ Hlavička mapy navíc:
 - `# tileset: swamp`, `# layers: nightforest swamptrees` – bažinná zem a stromy
 
 ## Úroveň 8: podzimní sad
+
+![Úroveň 8](screenshots/level08.png)
+
 Klidnější úroveň. Padá listí a občas zafouká vítr: nahoře se ukáže WIND se šipkou a poryv lišáka tlačí
 do strany (proti větru jde pomaleji, po větru rychleji). Když jde lišák pod jabloní, jablko se zatřese a
 spadne; kdo ho dostane do hlavy, je chvíli omráčený (život neztratí). Spadlé jablko se dá sebrat za 50 bodů.
@@ -105,6 +138,9 @@ Hlavička: `# weather: leaves` – padající listí, `# wind: on` – poryvy v�
 `# tileset: autumn`, `# layers: autumnhills orchard`. Sílu větru nastavuje `WIND_SPEED` v `main.py`.
 
 ## Úroveň 9: zimní noc
+
+![Úroveň 9](screenshots/level09.png)
+
 Noc v zasněžených horách: tma, sněží, svítí jen pouliční lampy (`j`). Po sněhových svazích (`{` stoupá
 doprava, `}` klesá doprava) lišák sjíždí a zrychluje, šipka dolů brzdí, do kopce jde pomaleji. S rozjezdem
 z kopce doletí z můstku mnohem dál – přes dvě velké jámy to bez rozjezdu nejde. Rychlost sjíždění je
@@ -113,11 +149,17 @@ Nad sjezdy visí z ledových převisů rampouchy (`Y` pod `O`). Utrhnou se s př
 lišák jede (`ICICLE_LEAD`), takže kdo nezabrzdí (šipka dolů), může je dostat přímo do hlavy.
 
 ## Úroveň 10: jarní louka po bouřce
+
+![Úroveň 10](screenshots/level10.png)
+
 Klidná úroveň na oddech. Louže (`_`) kloužou jako led. Duha je cesta, po které se dá chodit a zespodu jí
 proskočit: `(` stoupá doprava, `)` klesá doprava, `S` je rovný vršek. Jedna duha vede přes rybníček (`~`),
 na mraky s notami se dostaneš z vršku duhy nebo z trampolíny. Hlavička: `# sky: spring`.
 
 ## Úroveň 11: pod hladinou rybníka
+
+![Úroveň 11](screenshots/level11.png)
+
 Skoro celá úroveň je pod vodou. Pod hladinou lišák plave: mezerník = tempo nahoru, šipky nahoru/dolů =
 plavat nahoru/dolů, do stran je pomalejší. U hladiny mezerník vyskočí na břeh. Pod vodou ubývá vzduch
 (řada bublinek nahoře, posledních pár bliká červeně). Vzduch doplní hladina nebo bubliny z průduchů na dně
@@ -128,6 +170,9 @@ Hlavička: `# water_surface: 3` (řádek hladiny), `# tileset: riverbed`. Plavá
 v `SWIM_SPEED`, `SWIM_STROKE`, `WATER_GRAVITY`, `AIR_MAX` a `BUBBLE_AIR` v `main.py`.
 
 ## Úroveň 12: noční lunapark
+
+![Úroveň 12](screenshots/level12.png)
+
 Lehčí úroveň v pološeru (`# dark: 170`, `# sky: night`). Barevné girlandy (`^`) svítí do tmy a blikají.
 - `+` kolotoč: stojí na políčku, koníci jezdí dokola a poskakují. Na koníka se dá vyskočit a z jeho
   hřbetu doskočit výš (nota nad kolotočem).
@@ -138,6 +183,9 @@ Lehčí úroveň v pološeru (`# dark: 170`, `# sky: night`). Barevné girlandy 
 Rychlosti a velikosti atrakcí jsou ve třídě `Ride` v `sprites.py` (`SWING_*`, `WHEEL_*`, `HORSE_*`).
 
 ## Úroveň 13: finále na kopuli vodárny
+
+![Úroveň 13](screenshots/level13.png)
+
 Nejtěžší, závěrečná úroveň: lezení po vodárně zvenku až na vrchol kopule, za západu slunce a ve větru
 (`# wind: on`; když fouká, je lepší se přikrčit a počkat). Cesta vede po lešení u přízemní budovy na
 terasu, po parapetech oken a výtahem myčů oken (`:`) na prstenec kolem dříku, po lešení vpravo na římsu pod
