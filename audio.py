@@ -88,8 +88,8 @@ class Audio:
         if not self.music_ok:
             return
         name = "music.midi" if self.drums else "music_nodrums.midi"
-        if sys.platform == "emscripten":            # prohlížeč MIDI neumí: hudba převedená do OGG
-            name = name.replace(".midi", ".ogg")
+        if sys.platform == "emscripten":            # prohlížeč MIDI neumí: hudba převedená do OGG,
+            name = "music_nodrums.ogg"              # a to bez bicích (v prohlížeči chrčely)
         try:
             pygame.mixer.music.load("sounds/" + name)
             pygame.mixer.music.play(-1)             # -1 = dokola
